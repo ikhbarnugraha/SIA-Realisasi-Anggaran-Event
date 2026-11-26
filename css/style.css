@@ -2401,3 +2401,66 @@ body {
 
     z-index: 30 !important;
 }
+/* ==============================
+   LOGOUT BUTTON
+============================== */
+
+.logout-btn {
+    padding: 11px 22px;
+    border: 1px solid rgba(197, 164, 94, 0.6);
+    border-radius: 10px;
+
+    background: rgba(23, 107, 72, 0.85);
+    color: #ffffff;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.logout-btn:hover {
+    background: #21845b;
+    border-color: #c5a45e;
+    transform: translateY(-2px);
+}
+
+.logout-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+/* LOGOUT BUTTON - SIDEBAR BOTTOM */
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.sidebar-menu {
+    flex: 1;
+}
+
+.sidebar .logout-btn {
+    width: calc(100% - 32px);
+    margin: auto 16px 24px;
+    padding: 12px 20px;
+
+    background: rgba(20, 45, 37, 0.9);
+    color: #c5a45e;
+
+    border: 1px solid rgba(197, 164, 94, 0.5);
+    border-radius: 10px;
+
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.sidebar .logout-btn:hover {
+    background: #176b48;
+    color: #ffffff;
+    border-color: #c5a45e;
+}
