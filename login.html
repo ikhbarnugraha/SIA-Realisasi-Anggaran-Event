@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | SIA Realisasi Anggaran</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background:
+                radial-gradient(circle at top left, #123d2c, transparent 45%),
+                #080d0a;
+            color: #f5f5f0;
+            padding: 20px;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 420px;
+            padding: 40px;
+            border: 1px solid rgba(190, 155, 83, 0.3);
+            border-radius: 22px;
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(18px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .logo {
+            color: #c5a45e;
+            font-size: 34px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 23px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #a6b3aa;
+            font-size: 13px;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 9px;
+            color: #d9dfd9;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border: 1px solid #405448;
+            outline: none;
+            background: rgba(0, 0, 0, 0.25);
+            color: white;
+        }
+
+        input:focus {
+            border-color: #c5a45e;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            background: #176b48;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #21845b;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        #loginMessage {
+            margin-top: 18px;
+            text-align: center;
+            font-size: 13px;
+            color: #e5a09a;
+        }
+
+        .footer {
+            margin-top: 28px;
+            text-align: center;
+            font-size: 11px;
+            color: #84958a;
+        }
+
+        .forgot-password {
+            margin-top: 12px;
+            background: transparent;
+            border: 1px solid rgba(197, 164, 94, 0.5);
+            color: #c5a45e;
+        }
+
+        .forgot-password:hover {
+            background: rgba(197, 164, 94, 0.1);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-card">
+
+        <div class="logo">SIA</div>
+
+        <h1>Selamat Datang</h1>
+
+        <p class="subtitle">
+            Sistem Informasi Akuntansi Realisasi Anggaran Event
+        </p>
+
+        <form id="loginForm">
+
+            <label for="email">Email</label>
+            <input
+                type="email"
+                id="email"
+                placeholder="Masukkan email"
+                required
+            >
+
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                placeholder="Masukkan password"
+                required
+            >
+
+            <button type="submit" id="loginButton">
+                Login
+            </button>
+
+            <button type="button" id="forgotPasswordButton" class="forgot-password">
+                Buat Password / Lupa Password
+            </button>
+
+            <p id="loginMessage"></p>
+
+        </form>
+
+        <div class="footer">
+            SIA Realisasi Anggaran Event
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/login.js"></script>
+
+</body>
+</html>
