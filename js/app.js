@@ -91,6 +91,14 @@ async function loadDashboard() {
         const sisaAnggaran =
             totalAnggaran - totalRealisasi;
 
+        const persentaseRealisasi =
+            totalAnggaran > 0
+                ? (
+                    totalRealisasi /
+                    totalAnggaran
+                ) * 100
+                : 0;
+
 
         // =================================================
         // 5. TAMPILKAN STATISTIK
@@ -118,6 +126,16 @@ async function loadDashboard() {
             "sisa-anggaran"
         ).textContent =
             formatRupiah(sisaAnggaran);
+        document.getElementById(
+            "persentase-realisasi"
+        ).textContent =
+            `${persentaseRealisasi.toLocaleString(
+                "id-ID",
+                {
+                    minimumFractionDigits: 1,
+                    maximumFractionDigits: 1
+                }
+            )}%`;
 
 
         // =================================================

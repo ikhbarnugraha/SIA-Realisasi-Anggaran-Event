@@ -581,6 +581,169 @@ function displayTransactions(transactions) {
     });
 
 }
+// =========================================================
+// TAMPILKAN SISA ANGGARAN
+// =========================================================
+
+document
+    .getElementById("budget-detail")
+    .addEventListener(
+        "change",
+        async function () {
+
+            const budgetDetailId =
+                this.value;
+
+
+            const info =
+                document.getElementById(
+                    "budget-detail-info"
+                );
+
+
+            if (!budgetDetailId) {
+
+                info.textContent =
+                    "Pilih item anggaran untuk melihat sisa anggaran.";
+
+                info.style.color =
+                    "#6b7280";
+
+                return;
+
+            }
+
+
+            try {
+
+                const {
+                    data: detail,
+                    error
+                } = await supabaseClient
+
+                    .from("budget_details")
+
+                    .select(`
+                        total_anggaran
+                    `)
+
+                    .eq(
+                        "id",
+                        budgetDetailId
+                    )
+
+                    .single();
+
+
+                if (error) {
+                    throw error;
+                }
+
+
+                const {
+                    data: transactions,
+                    error: transactionError
+                } = await supabaseClient
+
+                    .from("transactions")
+
+                    .select(`
+                        jumlah_realisasi,
+                        approvals (
+                            status
+                        )
+                    `)
+
+                    .eq(
+                        "budget_detail_id",
+                        budgetDetailId
+                    );
+
+
+                if (transactionError) {
+                    throw transactionError;
+                }
+
+
+                let usedAmount = 0;
+
+
+                (transactions || []).forEach(
+                    function (transaction) {
+
+                        const approval =
+                            Array.isArray(
+                                transaction.approvals
+                            )
+                                ? transaction.approvals[0]
+                                : transaction.approvals;
+
+
+                        const status =
+                            approval?.status;
+
+
+                        if (
+                            !status ||
+                            status === "pending" ||
+                            status === "approved"
+                        ) {
+
+                            usedAmount +=
+                                Number(
+                                    transaction.jumlah_realisasi
+                                ) || 0;
+
+                        }
+
+                    }
+                );
+
+
+                const budget =
+                    Number(
+                        detail.total_anggaran
+                    ) || 0;
+
+
+                const remaining =
+                    budget -
+                    usedAmount;
+
+
+                info.textContent =
+                    `Anggaran: ${formatRupiah(budget)} | Terpakai: ${formatRupiah(usedAmount)} | Sisa: ${formatRupiah(remaining)}`;
+
+
+                if (remaining <= 0) {
+
+                    info.style.color =
+                        "#c62828";
+
+                } else {
+
+                    info.style.color =
+                        "#2e7d32";
+
+                }
+
+            } catch (error) {
+
+                console.error(
+                    "Budget information error:",
+                    error
+                );
+
+                info.textContent =
+                    "Gagal mengambil sisa anggaran.";
+
+                info.style.color =
+                    "#c62828";
+
+            }
+
+        }
+    );
 
 
 // =========================================================
